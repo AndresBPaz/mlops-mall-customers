@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "mall-customers-api"
+    metrics_path: "/metrics"
+    static_configs:
+      # En Docker Desktop para Mac, host.docker.internal apunta al Mac (host).
+      # La API debe correr con --host 0.0.0.0 para aceptar conexiones desde el contenedor.
+      - targets: ["host.docker.internal:8000"]
